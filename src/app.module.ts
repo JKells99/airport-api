@@ -6,6 +6,7 @@ import { AppService } from './app.service.js';
 import { AirportModule } from './airport/airport.module.js';
 import { AircraftsModule } from './aircrafts/aircrafts.module.js';
 import { GatesModule } from './gates/gates.module.js';
+import { PassengersModule } from './passengers/passengers.module.js';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { GatesModule } from './gates/gates.module.js';
     AirportModule,
     AircraftsModule,
     GatesModule,
+    PassengersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
