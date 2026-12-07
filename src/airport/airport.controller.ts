@@ -27,6 +27,21 @@ export class AirportController {
     return this.airportService.aircraftForAirport(id);
   }
 
+  @Get(':id/arrival-flights')
+  arrivalFlightsForAirport(@Param('id', ParseIntPipe) id: number) {
+    return this.airportService.arrivalFlightsForAirport(id);
+  }
+
+  @Get(':id/departure-flights')
+  departureFlightsForAirport(@Param('id', ParseIntPipe) id: number) {
+    return this.airportService.departureFlightsForAirport(id);
+  }
+
+  @Get(':id/flights')
+  async flightsForAirport(@Param('id', ParseIntPipe) id: number) {
+    return await this.airportService.flightsForAirport(id);
+  }
+
   @Post()
   create(@Body({ schema: CreateAirportSchema }) dto: CreateAirportDto) {
     return this.airportService.create(dto);

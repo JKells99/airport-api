@@ -1,0 +1,11 @@
+{
+  "flightNumber": "BA2490",
+  "departureTime": "2027-03-15T08:30:00Z",
+  "arrivalTime": "2027-03-15T11:45:00Z",
+  "departureAirportId": 1,
+  "departureGateId": 1,
+  "arrivalAirportId": 2,
+  "arrivalGateId": 2,
+  "aircraftId": 1,
+  "status": "Scheduled"
+}

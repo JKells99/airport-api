@@ -1,16 +1,26 @@
-import * as typeorm from "typeorm";
-import { Airport } from "../airport/airport.entity.js";
+import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn }from "typeorm";
+import { Airport } from "../airport/airport.entity.js"
+import { type Relation } from "typeorm";
+import { Flight } from "../flights/flights.entity.js";
 
 
 
-@typeorm.Entity()
+@Entity()
 export class Gate {
-    @typeorm.PrimaryGeneratedColumn()
+    @PrimaryGeneratedColumn()
     id: number;
-
-    @typeorm.Column()
+        
+    @Column()
     name: string;
 
-    @typeorm.ManyToOne(() => Airport, airport => airport.gates)
-    airport: typeorm.Relation<Airport>;
+    @ManyToOne(() => Airport, airport => airport.gates)
+    airport: Relation<Airport>;
+    
+
+    @OneToMany(() => Flight, flight => flight.departureGate)
+    departureFlights: Relation<Flight[]>;
+
+    @OneToMany(() => Flight, flight => flight.arrivalGate)
+    arrivalFlights: Relation<Flight[]>;
+
 }

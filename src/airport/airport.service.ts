@@ -7,9 +7,11 @@ import type { UpdateAirportDto } from './dto/update-airport.dto.js';
 import { Gate } from '../gates/gates.entity.js';
 import { Aircraft } from '../aircrafts/aircraft.entity.js';
 import { City } from '../cities/city.entity.js';
+import { Flight } from '../flights/flights.entity.js';
 
 @Injectable()
 export class AirportService {
+  
   constructor(
     @InjectRepository(Airport) private readonly airports: Repository<Airport>,
     @InjectRepository(City) private readonly cities: Repository<City>,
@@ -71,6 +73,15 @@ export class AirportService {
     return airport.gates;
   }
 
+  async flightsForAirport(id: number) {
+    const departureFlightsPromise = this.departureFlightsForAirport(id);
+    const arrivalFlightsPromise = this.arrivalFlightsForAirport(id);
+
+    return Promise.all([departureFlightsPromise, arrivalFlightsPromise]).then(([departureFlights, arrivalFlights]) => {
+      return [...departureFlights, ...arrivalFlights];
+    });
+  }
+
   async aircraftForAirport(id: number): Promise<Aircraft[]> {
     const airport = await this.airports.findOne({
       where: { id },
@@ -78,5 +89,23 @@ export class AirportService {
     });
     if (!airport) throw new NotFoundException('Airport not found');
     return airport.aircraft;
+  }
+
+  async departureFlightsForAirport(id: number): Promise<Flight[]> {
+    const airport = await this.airports.findOne({
+      where: { id },
+      relations: { departureFlights: true },
+    });
+    if (!airport) throw new NotFoundException('Airport not found');
+    return airport.departureFlights;
+  }
+
+  async arrivalFlightsForAirport(id: number): Promise<Flight[]> {
+    const airport = await this.airports.findOne({
+      where: { id },
+      relations: { arrivalFlights: true },
+    });
+    if (!airport) throw new NotFoundException('Airport not found');
+    return airport.arrivalFlights;
   }
 }
