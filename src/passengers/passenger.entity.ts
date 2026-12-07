@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm';
+import { City } from '../cities/city.entity.js';
 
 @Entity()
 export class Passenger {
@@ -16,6 +17,8 @@ export class Passenger {
 
   @Column()
   phoneNumber: string;
-}
 
+  @ManyToOne(() => City, city => city.passengers, { nullable: false })
+  city: Relation<City>;
+}
 

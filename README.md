@@ -1,15 +1,17 @@
 # Airport API
 
-A RESTful API for managing airports, aircraft, and gates — built with [NestJS](https://nestjs.com), TypeORM, and MySQL.
+A RESTful API for managing airports, aircraft, gates, passengers, and cities — built with [NestJS](https://nestjs.com), TypeORM, and MySQL.
 
 ## What it does
 
 This API models the core relationships in airport infrastructure:
 
-- **Airports** — CRUD operations for airports (name, IATA code, city, country)
+- **Cities** — CRUD operations for cities (name, province/state, country, population)
+- **Airports** — CRUD operations for airports (name, IATA code, country) linked to a city
 - **Aircraft** — manage aircraft with specs like model, manufacturer, capacity, and range
 - **Gates** — gates belong to airports; create, update, and remove them
-- **Relationships** — aircraft can be linked to multiple airports (many-to-many), and each airport has many gates (one-to-many)
+- **Passengers** — CRUD operations for passengers linked to a city
+- **Relationships** — aircraft can be linked to multiple airports (many-to-many), each airport has many gates (one-to-many), each city has many airports and passengers (one-to-many)
 
 ## Tech stack
 
@@ -78,6 +80,18 @@ npm run test:cov  # coverage report
 | PATCH | `/airports/:id` | Update an airport |
 | DELETE | `/airports/:id` | Delete an airport |
 
+### Cities — `/cities`
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/cities` | List all cities |
+| GET | `/cities/:id` | Get one city |
+| GET | `/cities/:id/airports` | Get airports for a city |
+| GET | `/cities/:id/passengers` | Get passengers for a city |
+| POST | `/cities` | Create a city |
+| PATCH | `/cities/:id` | Update a city |
+| DELETE | `/cities/:id` | Delete a city |
+
 ### Aircraft — `/aircrafts`
 
 | Method | Path | Description |
@@ -97,13 +111,25 @@ npm run test:cov  # coverage report
 | PATCH | `/gates/:id` | Update a gate |
 | DELETE | `/gates/:id` | Delete a gate |
 
+### Passengers — `/passengers`
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/passengers` | List all passengers |
+| GET | `/passengers/:id` | Get one passenger |
+| POST | `/passengers` | Create a passenger |
+| PATCH | `/passengers/:id` | Update a passenger |
+| DELETE | `/passengers/:id` | Delete a passenger |
+
 ## Project structure
 
 ```
 src/
 ├── airport/       # Airport module (entity, controller, service, DTOs)
 ├── aircrafts/     # Aircraft module
+├── cities/        # City module
 ├── gates/         # Gates module
+├── passengers/    # Passenger module
 ├── app.module.ts  # Root module — wires everything together
 └── main.ts        # App bootstrap
 ```

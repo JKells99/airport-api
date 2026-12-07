@@ -1,4 +1,4 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { QueryFailedError, Repository } from 'typeorm';
 import { Airport } from './airport.entity.js';
@@ -6,24 +6,34 @@ import type { CreateAirportDto } from './dto/create-airport.dto.js';
 import type { UpdateAirportDto } from './dto/update-airport.dto.js';
 import { Gate } from '../gates/gates.entity.js';
 import { Aircraft } from '../aircrafts/aircraft.entity.js';
+import { City } from '../cities/city.entity.js';
 
 @Injectable()
 export class AirportService {
-  constructor(@InjectRepository(Airport) private readonly airports: Repository<Airport>) {}
+  constructor(
+    @InjectRepository(Airport) private readonly airports: Repository<Airport>,
+    @InjectRepository(City) private readonly cities: Repository<City>,
+  ) {}
 
   findAll(): Promise<Airport[]> {
-    return this.airports.find();
+    return this.airports.find({ relations: { city: true } });
   }
 
   async findOne(id: number): Promise<Airport> {
-    const airport = await this.airports.findOneBy({ id });
+    const airport = await this.airports.findOne({ where: { id }, relations: { city: true } });
     if (!airport) throw new NotFoundException('Airport not found');
     return airport;
   }
 
   async create(dto: CreateAirportDto): Promise<Airport> {
     try {
-      return await this.airports.save(this.airports.create(dto));
+      if (!dto.cityId) throw new BadRequestException('Missing required field');
+
+      const city = await this.cities.findOneBy({ id: dto.cityId });
+      if (!city) throw new NotFoundException('City not found');
+
+      const { cityId: _cityId, ...airportData } = dto;
+      return await this.airports.save(this.airports.create({ ...airportData, city }));
     } catch (error) {
       if (error instanceof QueryFailedError && (error as any).driverError?.code === 'ER_DUP_ENTRY') {
         throw new ConflictException('Airport code already exists');
@@ -33,9 +43,18 @@ export class AirportService {
   }
 
   async update(id: number, dto: UpdateAirportDto): Promise<Airport> {
-    const result = await this.airports.update({ id }, dto);
-    if (!result.affected) throw new NotFoundException('Airport not found');
-    return this.airports.findOneByOrFail({ id });
+    const airport = await this.airports.findOne({ where: { id }, relations: { city: true } });
+    if (!airport) throw new NotFoundException('Airport not found');
+
+    const { cityId, ...airportData } = dto;
+    if (cityId !== undefined) {
+      const city = await this.cities.findOneBy({ id: cityId });
+      if (!city) throw new NotFoundException('City not found');
+      airport.city = city;
+    }
+
+    Object.assign(airport, airportData);
+    return this.airports.save(airport);
   }
 
   async remove(id: number): Promise<void> {

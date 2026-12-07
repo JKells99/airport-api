@@ -36,7 +36,7 @@ describe('AirportController', () => {
   });
 
   it('create delegates to the service with the dto', async () => {
-    const dto = { name: 'Heathrow', code: 'LHR', city: 'London', country: 'UK' };
+    const dto = { name: 'Heathrow', code: 'LHR', country: 'UK', cityId: 1 };
     const created = { id: 1, ...dto };
     service.create.mockResolvedValue(created);
 
