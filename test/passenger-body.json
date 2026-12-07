@@ -1,0 +1,26 @@
+[
+  {
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john.doe@example.com",
+    "phoneNumber": "1234567890"
+  },
+  {
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "email": "jane.smith@example.com",
+    "phoneNumber": "9876543210"
+  },
+  {
+    "firstName": "Carlos",
+    "lastName": "Rivera",
+    "email": "carlos.rivera@example.com",
+    "phoneNumber": "5551234567"
+  },
+  {
+    "firstName": "Aiko",
+    "lastName": "Tanaka",
+    "email": "aiko.tanaka@example.com",
+    "phoneNumber": "8109876543"
+  }
+]
