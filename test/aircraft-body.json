@@ -1,7 +1,26 @@
-{
-  "id": 1,
-  "model": "Boeing 737-800",
-  "manufacturer": "Boeing",
-  "capacity": 189,
-  "range": 5765
-}
+[
+  {
+    "model": "Boeing 737-800",
+    "manufacturer": "Boeing",
+    "capacity": 189,
+    "range": 5765
+  },
+  {
+    "model": "Airbus A320neo",
+    "manufacturer": "Airbus",
+    "capacity": 194,
+    "range": 6300
+  },
+  {
+    "model": "Boeing 787-9 Dreamliner",
+    "manufacturer": "Boeing",
+    "capacity": 296,
+    "range": 14140
+  },
+  {
+    "model": "Embraer E195-E2",
+    "manufacturer": "Embraer",
+    "capacity": 146,
+    "range": 4815
+  }
+]
