@@ -1,6 +1,7 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { PassengersService } from './passengers.service.js';
 import { CreatePassengerSchema, type CreatePassengerDto } from './dto/create-passenger.dto.js';
+import { UpdatePassengerSchema, type UpdatePassengerDto } from './dto/update-passenger.dto.js';
 
 @Controller('passengers')
 export class PassengersController {
@@ -27,7 +28,7 @@ export class PassengersController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updatePassengerDto: any) {
+  update(@Param('id') id: string, @Body({ schema: UpdatePassengerSchema }) updatePassengerDto: UpdatePassengerDto) {
     return this.passengersService.update(+id, updatePassengerDto);
   }
 }

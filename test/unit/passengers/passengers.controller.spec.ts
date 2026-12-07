@@ -26,7 +26,7 @@ describe('PassengersController', () => {
 
   describe('create', () => {
     it('delegates to service and returns the response DTO', async () => {
-      const dto = { firstName: 'John', lastName: 'Doe', email: 'john@example.com', phoneNumber: '1234567890' };
+      const dto = { firstName: 'John', lastName: 'Doe', email: 'john@example.com', phoneNumber: '1234567890', cityId: 1 };
       const response = { id: 1, firstName: 'John', lastName: 'Doe' };
       service.create.mockResolvedValue(response);
 

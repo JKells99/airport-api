@@ -1,26 +1,30 @@
 [
   {
+    "_comment": "Retest airport create after city changes. cityId should point to an existing city record.",
     "name": "Los Angeles International Airport",
     "code": "LAX",
-    "city": "Los Angeles",
-    "country": "United States"
+    "country": "United States",
+    "cityId": 1
   },
   {
+    "_comment": "Uses city id 2 from city-body.json.",
     "name": "London Heathrow Airport",
     "code": "LHR",
-    "city": "London",
-    "country": "United Kingdom"
+    "country": "United Kingdom",
+    "cityId": 2
   },
   {
+    "_comment": "Uses city id 3 from city-body.json.",
     "name": "Tokyo Narita International Airport",
     "code": "NRT",
-    "city": "Tokyo",
-    "country": "Japan"
+    "country": "Japan",
+    "cityId": 3
   },
   {
+    "_comment": "Uses city id 4 from city-body.json.",
     "name": "Sydney Kingsford Smith Airport",
     "code": "SYD",
-    "city": "Sydney",
-    "country": "Australia"
+    "country": "Australia",
+    "cityId": 4
   }
 ]

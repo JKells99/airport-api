@@ -1,0 +1,30 @@
+[
+  {
+    "_comment": "Create this city first; use returned id for airport/passenger cityId references.",
+    "name": "Los Angeles",
+    "provinceOrState": "California",
+    "country": "United States",
+    "population": 3820000
+  },
+  {
+    "_comment": "Second city example.",
+    "name": "London",
+    "provinceOrState": "England",
+    "country": "United Kingdom",
+    "population": 8960000
+  },
+  {
+    "_comment": "Third city example.",
+    "name": "Tokyo",
+    "provinceOrState": "Tokyo Prefecture",
+    "country": "Japan",
+    "population": 13960000
+  },
+  {
+    "_comment": "Fourth city example.",
+    "name": "Sydney",
+    "provinceOrState": "New South Wales",
+    "country": "Australia",
+    "population": 5312000
+  }
+]
