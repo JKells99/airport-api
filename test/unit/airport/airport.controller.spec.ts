@@ -9,6 +9,8 @@ const mockService = () => ({
   create: vi.fn(),
   update: vi.fn(),
   remove: vi.fn(),
+  gatesForAirport: vi.fn(),
+  aircraftForAirport: vi.fn(),
 });
 
 describe('AirportController', () => {
@@ -40,6 +42,39 @@ describe('AirportController', () => {
 
     expect(await controller.create(dto as any)).toEqual(created);
     expect(service.create).toHaveBeenCalledWith(dto);
+  });
+
+  it('findOne delegates to the service with the id', async () => {
+    const airport = { id: 1, name: 'Heathrow' };
+    service.findOne.mockResolvedValue(airport);
+
+    expect(await controller.findOne(1)).toEqual(airport);
+    expect(service.findOne).toHaveBeenCalledWith(1);
+  });
+
+  it('update delegates to the service with id and dto', async () => {
+    const dto = { name: 'Updated' };
+    const updated = { id: 1, ...dto };
+    service.update.mockResolvedValue(updated);
+
+    expect(await controller.update(1, dto as any)).toEqual(updated);
+    expect(service.update).toHaveBeenCalledWith(1, dto);
+  });
+
+  it('gatesForAirport delegates to the service', async () => {
+    const gates = [{ id: 1, name: 'A1' }];
+    service.gatesForAirport.mockResolvedValue(gates);
+
+    expect(await controller.gatesForAirport(1)).toEqual(gates);
+    expect(service.gatesForAirport).toHaveBeenCalledWith(1);
+  });
+
+  it('aircraftForAirport delegates to the service', async () => {
+    const aircraft = [{ id: 1, model: '737' }];
+    service.aircraftForAirport.mockResolvedValue(aircraft);
+
+    expect(await controller.aircraftForAirport(1)).toEqual(aircraft);
+    expect(service.aircraftForAirport).toHaveBeenCalledWith(1);
   });
 
   it('remove delegates to the service with the id', async () => {

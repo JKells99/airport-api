@@ -17,6 +17,16 @@ export class AirportController {
     return this.airportService.findOne(id);
   }
 
+  @Get(':id/gates')
+  gatesForAirport(@Param('id', ParseIntPipe) id: number) {
+    return this.airportService.gatesForAirport(id);
+  }
+
+  @Get(':id/aircraft')
+  aircraftForAirport(@Param('id', ParseIntPipe) id: number) {
+    return this.airportService.aircraftForAirport(id);
+  }
+
   @Post()
   create(@Body({ schema: CreateAirportSchema }) dto: CreateAirportDto) {
     return this.airportService.create(dto);

@@ -4,6 +4,8 @@ import { QueryFailedError, Repository } from 'typeorm';
 import { Airport } from './airport.entity.js';
 import type { CreateAirportDto } from './dto/create-airport.dto.js';
 import type { UpdateAirportDto } from './dto/update-airport.dto.js';
+import { Gate } from '../gates/gates.entity.js';
+import { Aircraft } from '../aircrafts/aircraft.entity.js';
 
 @Injectable()
 export class AirportService {
@@ -39,5 +41,23 @@ export class AirportService {
   async remove(id: number): Promise<void> {
     const result = await this.airports.delete({ id });
     if (!result.affected) throw new NotFoundException('Airport not found');
+  }
+
+  async gatesForAirport(id: number): Promise<Gate[]> {
+    const airport = await this.airports.findOne({
+      where: { id },
+      relations: { gates: true },
+    });
+    if (!airport) throw new NotFoundException('Airport not found');
+    return airport.gates;
+  }
+
+  async aircraftForAirport(id: number): Promise<Aircraft[]> {
+    const airport = await this.airports.findOne({
+      where: { id },
+      relations: { aircraft: true },
+    });
+    if (!airport) throw new NotFoundException('Airport not found');
+    return airport.aircraft;
   }
 }

@@ -1,6 +1,26 @@
-{
-  "name": "Los Angeles International Airport",
-  "code": "LAX",
-  "city": "Los Angeles",
-  "country": "United States"
-}
+[
+  {
+    "name": "Los Angeles International Airport",
+    "code": "LAX",
+    "city": "Los Angeles",
+    "country": "United States"
+  },
+  {
+    "name": "London Heathrow Airport",
+    "code": "LHR",
+    "city": "London",
+    "country": "United Kingdom"
+  },
+  {
+    "name": "Tokyo Narita International Airport",
+    "code": "NRT",
+    "city": "Tokyo",
+    "country": "Japan"
+  },
+  {
+    "name": "Sydney Kingsford Smith Airport",
+    "code": "SYD",
+    "city": "Sydney",
+    "country": "Australia"
+  }
+]
