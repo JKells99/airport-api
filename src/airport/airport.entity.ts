@@ -1,10 +1,10 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
-
+import { Column, Entity, ManyToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Aircraft } from '../aircrafts/aircraft.entity.js';
 @Entity()
 export class Airport {
   @PrimaryGeneratedColumn() 
   id: number;
-  
+
   @Column() 
   name: string;
 
@@ -16,4 +16,7 @@ export class Airport {
 
   @Column() 
   country: string;
+
+  @ManyToMany(() => Aircraft, aircraft => aircraft.airports)
+  aircraft: Aircraft[];
 }
