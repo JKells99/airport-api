@@ -18,11 +18,11 @@ export class AirportService {
   ) {}
 
   findAll(): Promise<Airport[]> {
-    return this.airports.find({ relations: { city: true } });
+    return this.airports.find({ relations: { city: true, gates: true, aircraft: true, departureFlights: true, arrivalFlights: true } });
   }
 
   async findOne(id: number): Promise<Airport> {
-    const airport = await this.airports.findOne({ where: { id }, relations: { city: true } });
+    const airport = await this.airports.findOne({ where: { id }, relations: { city: true, gates: true, aircraft: true, departureFlights: true, arrivalFlights: true } });
     if (!airport) throw new NotFoundException('Airport not found');
     return airport;
   }
@@ -94,7 +94,7 @@ export class AirportService {
   async departureFlightsForAirport(id: number): Promise<Flight[]> {
     const airport = await this.airports.findOne({
       where: { id },
-      relations: { departureFlights: true },
+      relations: { departureFlights: { departureGate: true, arrivalGate: true, aircraft: true, arrivalAirport: true } },
     });
     if (!airport) throw new NotFoundException('Airport not found');
     return airport.departureFlights;
@@ -103,7 +103,7 @@ export class AirportService {
   async arrivalFlightsForAirport(id: number): Promise<Flight[]> {
     const airport = await this.airports.findOne({
       where: { id },
-      relations: { arrivalFlights: true },
+      relations: { arrivalFlights: { departureGate: true, arrivalGate: true, aircraft: true, departureAirport: true } },
     });
     if (!airport) throw new NotFoundException('Airport not found');
     return airport.arrivalFlights;
