@@ -11,7 +11,9 @@ This API models the core relationships in airport infrastructure:
 - **Aircraft** — manage aircraft with specs like model, manufacturer, capacity, and range
 - **Gates** — gates belong to airports; create, update, and remove them
 - **Passengers** — CRUD operations for passengers linked to a city
-- **Relationships** — aircraft can be linked to multiple airports (many-to-many), each airport has many gates (one-to-many), each city has many airports and passengers (one-to-many)
+- **Flights** — manage flights between airports with departure/arrival times, gates, and aircraft assignments
+- **Authentication** — JWT-based auth with register, login, and role-based access control (admin role)
+- **Relationships** — aircraft can be linked to multiple airports (many-to-many), each airport has many gates (one-to-many), each city has many airports and passengers (one-to-many), flights link departure/arrival airports, gates, and aircraft
 
 ## Tech stack
 
@@ -42,6 +44,7 @@ DB_PORT=3306
 DB_USERNAME=root
 DB_PASSWORD=yourpassword
 DB_NAME=airport_db
+JWT_SECRET=your-secret-key
 ```
 
 The database schema syncs automatically in development — no migrations needed to get started.
@@ -121,6 +124,26 @@ npm run test:cov  # coverage report
 | PATCH | `/passengers/:id` | Update a passenger |
 | DELETE | `/passengers/:id` | Delete a passenger |
 
+### Flights — `/flights`
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/flights` | List all flights |
+| GET | `/flights/:id` | Get one flight |
+| POST | `/flights` | Create a flight |
+| PATCH | `/flights/:id` | Update a flight |
+| DELETE | `/flights/:id` | Delete a flight |
+
+### Auth — `/auth`
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/auth/register` | Register a new user |
+| POST | `/auth/login` | Login and receive JWT tokens |
+| GET | `/auth/me` | Get current user (requires auth) |
+
+All endpoints except `/auth/register`, `/auth/login`, and `GET /` require a valid JWT. Send it as `Authorization: Bearer <token>`.
+
 ## Project structure
 
 ```
@@ -130,6 +153,9 @@ src/
 ├── cities/        # City module
 ├── gates/         # Gates module
 ├── passengers/    # Passenger module
+├── flights/       # Flights module
+├── auth/          # Authentication module (JWT, login, register, policies)
+├── users/         # Users module (entity, repository)
 ├── app.module.ts  # Root module — wires everything together
 └── main.ts        # App bootstrap
 ```
