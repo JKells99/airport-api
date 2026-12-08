@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post } from '@nestjs/common';
 import { Public } from '@nestjs/authentication';
 import { Can } from '@nestjs/authorization';
 import { FlightsService } from './flights.service.js';
@@ -37,5 +37,17 @@ export class FlightsController {
   @Patch(':id/add-passenger/:passengerId')
   addPassenger(@Param('id', ParseIntPipe) id: number, @Param('passengerId', ParseIntPipe) passengerId: number) {
     return this.flightsService.addPassenger(id, passengerId);
+  }
+
+  @Can(AdminPolicy, 'manage')
+  @Patch(':id/remove-passenger/:passengerId')
+  removePassenger(@Param('id', ParseIntPipe) id: number, @Param('passengerId', ParseIntPipe) passengerId: number) {
+    return this.flightsService.removePassenger(id, passengerId);
+  }
+
+  @Can(AdminPolicy, 'manage')
+  @Delete(':id')
+  removeFlight(@Param('id', ParseIntPipe) id: number) {
+    return this.flightsService.remove(id);
   }
 }

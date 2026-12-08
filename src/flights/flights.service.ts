@@ -70,6 +70,16 @@ export class FlightsService {
         .relation(Flight, "passengers")
         .of(id)
         .add(passengerId);
+        }
+
+    removePassenger(id: number, passengerId: number) {
+      if(!id || !passengerId) {
+        throw new BadRequestException('Flight ID and Passenger ID are required');
+      }
+      return this.flightsRepository.createQueryBuilder()
+        .relation(Flight, "passengers")
+        .of(id)
+        .remove(passengerId);
     }
 
    
