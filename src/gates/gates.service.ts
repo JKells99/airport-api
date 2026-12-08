@@ -17,7 +17,7 @@ export class GatesService {
 
 
     async findAll() {
-        return await this.gatesRepository.find();
+        return await this.gatesRepository.find({relations: { airport: true , departureFlights: true, arrivalFlights: true,}});
     }
 
     async findOne(id: number) {
