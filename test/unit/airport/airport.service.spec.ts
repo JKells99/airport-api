@@ -43,7 +43,7 @@ describe('AirportService', () => {
       airportsRepo.find.mockResolvedValue(airports);
 
       expect(await service.findAll()).toEqual(airports);
-      expect(airportsRepo.find).toHaveBeenCalledWith({ relations: { city: true } });
+      expect(airportsRepo.find).toHaveBeenCalledWith({ relations: { city: true, gates: true, aircraft: true, departureFlights: true, arrivalFlights: true } });
     });
   });
 
@@ -53,7 +53,7 @@ describe('AirportService', () => {
       airportsRepo.findOne.mockResolvedValue(airport);
 
       expect(await service.findOne(1)).toEqual(airport);
-      expect(airportsRepo.findOne).toHaveBeenCalledWith({ where: { id: 1 }, relations: { city: true } });
+      expect(airportsRepo.findOne).toHaveBeenCalledWith({ where: { id: 1 }, relations: { city: true, gates: true, aircraft: true, departureFlights: true, arrivalFlights: true } });
     });
 
     it('throws NotFoundException when not found', async () => {

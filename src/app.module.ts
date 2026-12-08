@@ -9,6 +9,7 @@ import { GatesModule } from './gates/gates.module.js';
 import { PassengersModule } from './passengers/passengers.module.js';
 import { CitiesModule } from './cities/cities.module.js';
 import { FlightsModule } from './flights/flights.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { FlightsModule } from './flights/flights.module.js';
         logging: config.get('NODE_ENV') !== 'production',
       }),
     }),
+    AuthModule,
     AirportModule,
     AircraftsModule,
     GatesModule,

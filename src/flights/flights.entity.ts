@@ -30,7 +30,7 @@ export class Flight {
     @ManyToOne(() => Gate, gate => gate.arrivalFlights, { nullable: false })
     arrivalGate: Relation<Gate>;
 
-    @Column()
+    @Column({ default: 'scheduled' })
     status: string;
 
     @ManyToOne(() => Aircraft, { nullable: false })
