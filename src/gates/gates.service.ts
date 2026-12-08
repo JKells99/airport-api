@@ -2,7 +2,7 @@ import { ConflictException, Injectable, NotFoundException } from '@nestjs/common
 import { CreateGateDto } from './dto/CreateGateDto.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Gate } from './gates.entity.js';
-import { Repository } from 'typeorm/browser/repository/Repository.js';
+import { Repository } from 'typeorm';
 import { Airport } from '../airport/airport.entity.js';
 
 @Injectable()
