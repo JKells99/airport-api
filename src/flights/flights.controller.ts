@@ -32,4 +32,10 @@ export class FlightsController {
   updateFlight(@Param('id', ParseIntPipe) id: number, @Body() body: { status: string }) {
     return this.flightsService.update(id, { status: body.status });
   }
+
+  @Can(AdminPolicy, 'manage')
+  @Patch(':id/add-passenger/:passengerId')
+  addPassenger(@Param('id', ParseIntPipe) id: number, @Param('passengerId', ParseIntPipe) passengerId: number) {
+    return this.flightsService.addPassenger(id, passengerId);
+  }
 }

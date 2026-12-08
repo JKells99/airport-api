@@ -1,4 +1,4 @@
-import { Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn, type Relation } from "typeorm";
+import { Column, Entity, IsNull, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn, type Relation } from "typeorm";
 import { Airport } from "../airport/airport.entity.js";
 import { Aircraft } from "../aircrafts/aircraft.entity.js";
 import { Passenger } from "../passengers/passenger.entity.js";
@@ -37,6 +37,6 @@ export class Flight {
     @JoinColumn()
     aircraft: Relation<Aircraft>;
 
-    @OneToMany(() => Passenger, passenger => passenger.flight)
+    @OneToMany(() => Passenger, passenger => passenger.flight,{ nullable: true })
     passengers: Relation<Passenger[]>;
 }
