@@ -4,6 +4,11 @@ import { Aircraft } from "../aircrafts/aircraft.entity.js";
 import { Passenger } from "../passengers/passenger.entity.js";
 import { Gate } from "../gates/gates.entity.js";
 
+/**
+ * Represents a flight in the system.
+ * @description This entity defines the structure of a flight, including its flight number, departure and arrival times, associated airports and gates, status, aircraft, and passengers.
+ */
+
 @Entity()
 export class Flight {
     @PrimaryGeneratedColumn()

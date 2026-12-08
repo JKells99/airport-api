@@ -8,11 +8,25 @@ import { Gate } from '../gates/gates.entity.js';
 import { Passenger } from '../passengers/passenger.entity.js';
 import { CreateFlightDto } from './dto/createflight.dto.js';
 
+/**
+ * Service for managing flights.
+ * @description This service provides methods for creating, retrieving, updating, and deleting flights, as well as managing passengers associated with flights.
+ * It interacts with the database using TypeORM repositories for Flight, Airport, Aircraft, Gate, and Passenger entities.
+ * 
+ */
 
 @Injectable()
 export class FlightsService {
   
-    
+    /**
+     * @description Initializes the FlightsService with the necessary repositories for Flight, Airport, Aircraft, Gate, and Passenger entities.
+     * @constructor
+     * @param flightsRepository The repository for the Flight entity.
+     * @param airportRepository The repository for the Airport entity.
+     * @param aircraftRepository The repository for the Aircraft entity.
+     * @param gateRepository The repository for the Gate entity.
+     * @param passengerRepository The repository for the Passenger entity.
+     */
     constructor(
         @InjectRepository(Flight) private readonly flightsRepository: Repository<Flight>,
         @InjectRepository(Airport) private readonly airportRepository: Repository<Airport>,
@@ -34,8 +48,8 @@ export class FlightsService {
         await this.flightsRepository.delete({ id });
     }
 
-    async update(id: number, flight: any) {
-        await this.flightsRepository.update({ id }, flight);
+    async updateFlightStatus(id: number, body: { status: string }) {
+        await this.flightsRepository.update({ id }, { status: body.status });
         return await this.flightsRepository.findOne({ where: { id } });
     }
 
