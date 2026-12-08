@@ -30,4 +30,13 @@ export class UsersRepository {
   async updatePasswordHash(id: number, passwordHash: string): Promise<void> {
     await this.repo.update(id, { passwordHash });
   }
+
+  async findAll(): Promise<User[]> {
+    return this.repo.find();
+  }
+
+  async updateRole(id: number, role: string): Promise<User | null> {
+    await this.repo.update(id, { role });
+    return this.repo.findOneBy({ id });
+  }
 }
