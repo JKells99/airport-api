@@ -11,6 +11,6 @@ export class User {
   @Column({ select: false })
   passwordHash: string;
 
-  @Column({ default: 'admin' })
+  @Column({ default: 'user' })
   role: string;
 }
