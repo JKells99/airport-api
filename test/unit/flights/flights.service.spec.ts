@@ -191,7 +191,7 @@ describe('FlightsService', () => {
       flightRepo.update.mockResolvedValue({ affected: 1 });
       flightRepo.findOne.mockResolvedValue(updated);
 
-      expect(await service.update(1, { status: 'Departed' })).toEqual(updated);
+      expect(await service.updateFlightStatus(1, { status: 'Departed' })).toEqual(updated);
       expect(flightRepo.update).toHaveBeenCalledWith({ id: 1 }, { status: 'Departed' });
     });
 
@@ -199,7 +199,7 @@ describe('FlightsService', () => {
       flightRepo.update.mockResolvedValue({ affected: 0 });
       flightRepo.findOne.mockResolvedValue(null);
 
-      expect(await service.update(999, { status: 'Cancelled' })).toBeNull();
+      expect(await service.updateFlightStatus(999, { status: 'Cancelled' })).toBeNull();
     });
   });
 
