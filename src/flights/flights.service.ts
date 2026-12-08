@@ -11,6 +11,7 @@ import { CreateFlightDto } from './dto/createflight.dto.js';
 
 @Injectable()
 export class FlightsService {
+  
     
     constructor(
         @InjectRepository(Flight) private readonly flightsRepository: Repository<Flight>,
@@ -59,6 +60,16 @@ export class FlightsService {
         });
 
         return await this.flightsRepository.save(flight);
+    }
+
+      addPassenger(id: number, passengerId: number) {
+      if(!id || !passengerId) {
+        throw new BadRequestException('Flight ID and Passenger ID are required');
+      }
+      return this.flightsRepository.createQueryBuilder()
+        .relation(Flight, "passengers")
+        .of(id)
+        .add(passengerId);
     }
 
    
